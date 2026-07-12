@@ -29,10 +29,6 @@ rgpd-data-governance/
 │
 ├── README.md
 │
-├── documentation/
-│   ├── Rapport_RGPD.pdf
-│   └── Recommandations_RGPD.pdf
-│
 ├── images/
 │   ├── contexte.jpg
 │   ├── dictionnaire_initial.jpg
