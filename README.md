@@ -1,91 +1,39 @@
-# Gouvernance des données et mise en conformité RGPD – Dev'Immediat
+# 🔐 Gouvernance des données et mise en conformité RGPD – Dev'Immediat
 
-## Contexte
+## 📌 Contexte
 
-Projet réalisé dans le cadre de la formation **Business Intelligence Analyst (OpenClassrooms)**.
+Projet réalisé dans le cadre de la formation **Business Intelligence Analyst chez OpenClassrooms**.
 
 À la suite d'une sanction prononcée par la CNIL, l'entreprise fictive **Dev'Immediat**, spécialisée dans le courtage en assurance automobile, ne peut plus exploiter sa base de données clients tant que celle-ci n'est pas mise en conformité avec le **Règlement Général sur la Protection des Données (RGPD)**.
 
-L'objectif de cette mission était de transformer une base CRM contenant des données personnelles en une base exploitable par les équipes métier tout en respectant les exigences réglementaires.
+L'objectif de cette mission était de transformer une base CRM contenant des données personnelles en une base exploitable par les équipes métier, tout en limitant les risques d'identification et en respectant les principes du RGPD.
 
-La démarche combine **gouvernance des données**, **qualité des données**, **anonymisation** et **préparation des données** afin de permettre la reprise de l'activité de pilotage commercial.
-
----
-
-## En résumé
-
-**Objectif :** mettre en conformité une base CRM après une sanction CNIL.
-
-**Problématique :** préserver l'exploitation des données tout en respectant le RGPD.
-
-**Compétences clés :** Gouvernance des données • Power Query • RGPD • Qualité des données • Analyse métier.
-
----
-
-## Structure du projet
-
-```text
-rgpd-data-governance/
-│
-├── README.md
-│
-├── images/
-│   ├── contexte.jpg
-│   ├── dictionnaire_initial.jpg
-│   ├── transformations_dates.jpg
-│   ├── transformations_metier.jpg
-│   ├── base_finale.jpg
-│   └── recommandations.jpg
-│
-└── .gitignore
-```
-
----
-
-## Livrables
-
-- Rapport de traitement des données
-- Rapport de recommandations RGPD
-- Base de données pseudonymisée
-- Dictionnaire de données mis à jour
-- Documentation des traitements
-- Préconisations de gouvernance
-
----
-
-## Problématique
-
-Comment permettre à une entreprise sanctionnée par la CNIL de continuer à exploiter ses données commerciales tout en respectant les exigences du RGPD et en réduisant les risques d'identification des personnes concernées ?
-
----
-
-## Contexte métier
+La démarche combine **gouvernance des données, qualité des données, minimisation, pseudonymisation et préparation analytique** afin de concilier conformité réglementaire et besoins de pilotage commercial.
 
 ![Contexte du projet](images/contexte.jpg)
 
-Le rapport complet est disponible dans le dossier **documentation** du dépôt.
+---
 
-Cette mission s'inscrit dans une démarche de remise en conformité RGPD afin de permettre la reprise de l'activité de pilotage commercial tout en protégeant les données personnelles des clients.
+## 🎯 Problématique
+
+**Comment permettre à une entreprise sanctionnée par la CNIL de continuer à exploiter ses données commerciales tout en respectant les exigences du RGPD et en réduisant les risques d'identification des personnes concernées ?**
 
 ---
 
-## Compétences mobilisées
+## 🎯 Objectifs
 
-- Gouvernance des données
-- RGPD
-- Power Query
-- Data Cleaning
-- Data Quality
-- Anonymisation
-- Pseudonymisation
-- Data Transformation
-- Dictionnaire de données
-- Analyse métier
-- Recommandations stratégiques
+- Analyser les données présentes dans la base CRM.
+- Identifier les données nécessaires aux besoins métier.
+- Repérer les données excessives ou présentant un risque de réidentification.
+- Appliquer le principe de minimisation des données.
+- Supprimer ou transformer les informations ne devant pas être conservées.
+- Préserver la valeur analytique des données utiles au pilotage commercial.
+- Documenter les traitements réalisés.
+- Formuler des recommandations permettant d'améliorer durablement la gouvernance des données.
 
 ---
 
-## Outils utilisés
+## 🛠️ Outils utilisés
 
 - Power Query
 - Excel
@@ -94,130 +42,241 @@ Cette mission s'inscrit dans une démarche de remise en conformité RGPD afin de
 
 ---
 
-## Analyse de la base de données
+# 🔎 Analyse de la base de données
 
-La première étape consiste à analyser l'ensemble des variables présentes dans la base CRM afin d'identifier :
+La première étape consiste à analyser l'ensemble des variables présentes dans la base CRM afin de déterminer leur utilité et les risques associés à leur conservation.
+
+Chaque variable est étudiée afin d'identifier :
 
 - les données nécessaires au métier ;
-- les données sensibles ;
-- les données excessives ;
-- les données pouvant conduire à une réidentification.
+- les données devant être supprimées ;
+- les données pouvant être transformées ou agrégées ;
+- les identifiants directs ;
+- les variables pouvant contribuer à une réidentification.
 
-Cette analyse permet de justifier la conservation, la transformation ou la suppression de chaque variable conformément au principe de minimisation du RGPD.
+Cette démarche permet de justifier la **conservation, la transformation ou la suppression** des différentes informations conformément au principe de minimisation des données.
 
 ### Dictionnaire de données initial
 
-![Dictionnaire initial](images/dictionnaire_initial.jpg)
+![Dictionnaire de données initial](images/dictionnaire_initial.jpg)
+
+Le dictionnaire de données constitue un support de documentation permettant de suivre les variables présentes dans la base et les décisions prises concernant leur traitement.
 
 ---
 
-## Préparation des données
+# 🧹 Préparation et transformation des données
 
-Plusieurs traitements ont été réalisés dans **Power Query** afin de préserver la valeur analytique des données tout en limitant les risques d'identification.
+Les traitements ont été réalisés principalement dans **Power Query** afin de préserver l'intérêt analytique de la base tout en réduisant les informations permettant d'identifier directement ou indirectement une personne.
 
 Les principales transformations concernent :
 
-- suppression des données non pertinentes ;
-- suppression des identifiants directs ;
-- pseudonymisation des identifiants clients ;
-- création de tranches d'âge ;
-- agrégation des revenus ;
-- regroupement des catégories de véhicules ;
-- simplification de certaines variables métier.
+- la suppression des données non pertinentes ;
+- la suppression des identifiants directs ;
+- la pseudonymisation lorsque nécessaire ;
+- la transformation des dates ;
+- la création de tranches d'âge ;
+- l'agrégation des revenus ;
+- le regroupement de certaines catégories ;
+- la simplification de variables métier.
+
+Cette approche permet de conserver les informations utiles aux analyses commerciales sans maintenir inutilement un niveau de précision incompatible avec les besoins identifiés.
 
 ---
 
-## Transformations Power Query
+## 📅 Transformation des données temporelles
 
-### Transformation des données temporelles
+Les dates précises peuvent présenter un risque de réidentification lorsqu'elles sont croisées avec d'autres informations.
 
-![Transformations des dates](images/transformations_dates.jpg)
+Certaines données temporelles ont donc été transformées afin de conserver leur intérêt analytique avec un niveau de granularité plus adapté.
 
-Les dates de naissance sont remplacées par des tranches d'âge et certaines dates sont transformées afin de conserver leur intérêt analytique tout en limitant les risques de réidentification.
+![Transformation des données temporelles](images/transformations_dates.jpg)
 
----
+Les dates de naissance peuvent notamment être remplacées par des **âges ou des tranches d'âge**, tandis que certaines dates sont ramenées à un niveau de précision suffisant pour les analyses métier.
 
-### Transformation des données métier
-
-![Transformations métier](images/transformations_metier.jpg)
-
-Les revenus sont regroupés par tranches, les tarifs sont agrégés et certaines variables sont simplifiées afin de respecter le principe de minimisation des données tout en conservant leur intérêt pour les analyses commerciales.
+Cette transformation illustre le principe consistant à **ne conserver que le niveau de détail nécessaire à la finalité de l'analyse**.
 
 ---
 
-## Base de données finale
+## 💼 Transformation des données métier
 
-![Base finale](images/base_finale.jpg)
+La même logique est appliquée à plusieurs variables métier.
+
+![Transformation des données métier](images/transformations_metier.jpg)
+
+Les traitements permettent notamment :
+
+- de regrouper les revenus par tranches ;
+- d'agréger certaines informations tarifaires ;
+- de simplifier certaines caractéristiques ;
+- de limiter la granularité des données lorsque celle-ci n'est pas nécessaire à l'analyse.
+
+L'objectif n'est donc pas simplement de supprimer des données, mais de rechercher un **équilibre entre protection des personnes et conservation de la valeur analytique**.
+
+---
+
+# 🗃️ Base de données finale
+
+Après les différentes étapes de contrôle, de nettoyage et de transformation, une nouvelle base exploitable pour les besoins métier est obtenue.
+
+![Base de données finale](images/base_finale.jpg)
 
 À l'issue des traitements :
 
-- les identifiants directs sont supprimés ;
-- les identifiants clients sont pseudonymisés ;
-- les données sensibles sont agrégées ou supprimées ;
-- la base reste exploitable pour les analyses commerciales.
+- les identifiants directs ne sont plus nécessaires à l'analyse ;
+- les informations présentant un risque sont supprimées, transformées, agrégées ou pseudonymisées selon leur usage ;
+- les variables utiles au pilotage commercial sont conservées avec un niveau de granularité adapté ;
+- les transformations appliquées sont documentées dans le dictionnaire de données final.
 
-Le dictionnaire de données final documente chacune des transformations appliquées.
+Le projet porte initialement sur une base CRM de **10 302 enregistrements**.
 
----
-
-## Recommandations de gouvernance
-
-![Recommandations](images/recommandations.jpg)
-
-Au-delà des traitements techniques, plusieurs recommandations ont été formulées afin de renforcer durablement la gouvernance des données :
-
-- appliquer le principe de minimisation des données ;
-- mettre en place un registre des traitements ;
-- formaliser une charte de gouvernance des données ;
-- documenter les procédures RGPD ;
-- instaurer une veille régulière sur la conformité.
-
-Le document complet est disponible dans le dossier **documentation** du dépôt.
+Après les opérations de contrôle, de traitement et de dédoublonnage, une base de **7 724 enregistrements exploitables** est obtenue.
 
 ---
 
-## Résultats obtenus
+# 🛡️ Gouvernance des données
 
-- Nettoyage et sécurisation d'une base CRM de plus de **10 000 enregistrements**.
-- Suppression des données non conformes au RGPD.
-- Pseudonymisation des identifiants clients.
-- Création d'un dictionnaire de données documenté.
-- Production d'une base exploitable pour les analyses métier.
-- Élaboration de recommandations de gouvernance des données.
+La conformité ne repose pas uniquement sur des transformations techniques.
 
----
+La pérennité du dispositif nécessite également la mise en place de règles permettant d'encadrer la collecte, l'utilisation, la documentation et la conservation des données.
 
-## Valeur apportée
-
-Ce projet ne consistait pas uniquement à nettoyer des données.
-
-Il visait à permettre à une entreprise sanctionnée par la CNIL de retrouver la capacité d'exploiter ses données commerciales tout en respectant les exigences du RGPD.
-
-La démarche combine **gouvernance des données**, **qualité des données** et **préparation analytique** afin de concilier conformité réglementaire et besoins métier.
+Le projet intègre donc une réflexion plus globale sur la **gouvernance des données**.
 
 ---
 
-## Ce que ce projet m'a appris
+## 💡 Recommandations de gouvernance
 
-Ce projet m'a permis de :
+Plusieurs recommandations ont été formulées afin de renforcer durablement les pratiques de l'organisation.
 
+![Recommandations de gouvernance](images/recommandations.jpg)
+
+### Minimisation des données
+
+Limiter la collecte et la conservation aux informations réellement nécessaires aux finalités identifiées.
+
+### Documentation
+
+Maintenir un dictionnaire de données et documenter les transformations appliquées afin d'améliorer la traçabilité.
+
+### Registre des traitements
+
+Formaliser les traitements réalisés sur les données personnelles et leurs finalités.
+
+### Charte de gouvernance
+
+Définir des règles communes concernant la qualité, l'accès, la transformation et l'utilisation des données.
+
+### Procédures RGPD
+
+Documenter les processus internes permettant d'assurer une gestion cohérente des données personnelles.
+
+### Veille réglementaire
+
+Mettre en place une veille régulière afin d'adapter les pratiques aux évolutions réglementaires et aux recommandations des autorités compétentes.
+
+---
+
+# 📊 Résultats obtenus
+
+Le projet a permis de :
+
+- analyser une base CRM de **10 302 enregistrements** ;
+- contrôler la qualité et la pertinence des variables disponibles ;
+- supprimer les informations non nécessaires aux finalités métier ;
+- réduire la précision de certaines données afin de limiter les risques de réidentification ;
+- pseudonymiser certaines informations lorsque cela était nécessaire ;
+- produire une base de **7 724 enregistrements exploitables après traitement** ;
+- mettre à jour le dictionnaire de données ;
+- documenter les transformations réalisées ;
+- formuler des recommandations permettant d'améliorer la gouvernance des données.
+
+---
+
+# 💼 Valeur apportée
+
+Ce projet ne consistait pas uniquement à nettoyer une base de données.
+
+L'enjeu était de permettre à une organisation de **retrouver la capacité d'exploiter ses données commerciales tout en renforçant leur conformité et leur gouvernance**.
+
+La démarche repose donc sur plusieurs dimensions complémentaires :
+
+**besoin métier → analyse des données → minimisation → transformation → documentation → gouvernance → exploitation analytique.**
+
+Elle montre qu'une donnée utile à la Business Intelligence doit non seulement être exploitable, mais également **fiable, documentée et utilisée dans un cadre adapté à sa finalité**.
+
+---
+
+# 🧠 Compétences développées
+
+## Data Management & qualité des données
+
+- Préparation et transformation des données
+- Contrôle et fiabilisation des données
+- Data Cleaning
+- Data Quality
+- Analyse des anomalies
+- Documentation des données
+- Dictionnaire de données
+
+## Gouvernance & RGPD
+
+- Gouvernance des données
+- Minimisation des données
+- Identification des risques de réidentification
+- Suppression des identifiants directs
+- Pseudonymisation
+- Documentation des traitements
+- Recommandations de gouvernance
+- Veille réglementaire
+
+## Business Intelligence & analyse métier
+
+- Traduction d'un besoin métier en règles de traitement
+- Préparation de données pour l'analyse
+- Utilisation de Power Query
+- Analyse de la pertinence des variables
+- Conciliation entre exigences réglementaires et besoins opérationnels
+- Formulation de recommandations
+- Communication et documentation des résultats
+
+---
+
+# 📁 Livrables
+
+- Rapport de traitement des données
+- Rapport de recommandations RGPD
+- Base de données transformée
+- Dictionnaire de données mis à jour
+- Documentation des traitements
+- Préconisations de gouvernance
+
+---
+
+# 📚 Ce que ce projet m'a appris
+
+Ce projet m'a permis de développer une approche de la donnée qui ne se limite pas à son exploitation analytique.
+
+Il m'a notamment appris à :
+
+- questionner la nécessité d'une donnée avant de la conserver ;
+- analyser les risques associés à son niveau de précision ;
 - appliquer les principes du RGPD à un cas concret ;
-- concevoir une stratégie de gouvernance des données ;
-- préparer une base de données exploitable pour des analyses métier ;
-- documenter les traitements réalisés ;
-- utiliser Power Query pour transformer des données sensibles ;
-- concilier exigences réglementaires et besoins opérationnels.
+- utiliser Power Query pour transformer et préparer des données ;
+- documenter les décisions prises sur les variables ;
+- intégrer les enjeux de qualité et de gouvernance dans une démarche BI ;
+- concilier les besoins des utilisateurs avec les contraintes liées à la protection des données.
+
+Cette approche constitue aujourd'hui un point important de ma pratique de la **Business Intelligence : produire des analyses utiles à partir de données fiables, maîtrisées et documentées**.
 
 ---
 
-## Données
+# 🔒 Données
 
 Les données utilisées dans ce projet sont **fictives** et ont été fournies dans le cadre d'un exercice pédagogique. Elles ne correspondent à aucune activité réelle.
 
 ---
 
-## Réalisé par
+# 👤 Réalisé par
 
 **Géraldine CHRETIEN**
 
-Projet réalisé dans le cadre de la formation **Business Intelligence Analyst (OpenClassrooms)**.
+Projet réalisé dans le cadre de la formation **Business Intelligence Analyst** chez **OpenClassrooms**.
